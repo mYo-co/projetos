@@ -665,7 +665,7 @@ fbq('track', 'PageView');
   </div>
 </div>
   <div class="offer-card">
-    <a id="checkout-link-after-vsl" href="https://pay.lojou.app/nNRrs" aria-label="Aceder à oferta Projeto mYo">
+    <a id="checkout-link-after-vsl" href="https://pay.tutora.co.mz/cd9f5b8598154b2295414f302bffc6fb" aria-label="Aceder à oferta Projeto mYo">
       <img src="assets/offer.jpeg" alt="Oferta Projeto mYo — 1000 Pintos, 10 Galinhas e 500 Ovos">
     </a>
   </div>
@@ -712,7 +712,7 @@ fbq('track', 'PageView');
     </article>
   </div>
   <div class="offer-cta">
-    <a id="checkout-cta-after-vsl" class="cta" href="https://pay.lojou.app/nNRrs">
+    <a id="checkout-cta-after-vsl" class="cta" href="https://pay.tutora.co.mz/cd9f5b8598154b2295414f302bffc6fb">
       QUERO OS 3 PROJETOS mYo <span aria-hidden="true">→</span>
     </a>
   </div>
@@ -829,7 +829,7 @@ fbq('track', 'PageView');
   </div>
 </div>
   <div class="offer-card">
-    <a id="checkout-link" href="https://pay.lojou.app/nNRrs" aria-label="Aceder à oferta Projeto mYo">
+    <a id="checkout-link" href="https://pay.tutora.co.mz/cd9f5b8598154b2295414f302bffc6fb" aria-label="Aceder à oferta Projeto mYo">
       <img src="assets/offer.jpeg" alt="Oferta Projeto mYo — 1000 Pintos, 10 Galinhas e 500 Ovos">
     </a>
   </div>
@@ -876,7 +876,7 @@ fbq('track', 'PageView');
     </article>
   </div>
   <div class="offer-cta">
-    <a id="checkout-cta" class="cta" href="https://pay.lojou.app/nNRrs">
+    <a id="checkout-cta" class="cta" href="https://pay.tutora.co.mz/cd9f5b8598154b2295414f302bffc6fb">
       QUERO OS 3 PROJETOS mYo <span aria-hidden="true">→</span>
     </a>
   </div>
@@ -887,9 +887,9 @@ fbq('track', 'PageView');
       <img src="assets/offer-galinheiro-capoeira-perfeita.webp" alt="Projecto Galinheiro/Capoeira Perfeita mYo — mais de 20 projectos prontos, passo a passo, por 497 MT, com garantia de 7 dias" loading="lazy" decoding="async">
     </div>
     <div class="offer-cta">
-      <div class="cta" role="note" aria-label="CTA da segunda oferta; o link de checkout será adicionado posteriormente">
+      <a class="cta" href="https://pay.tutora.co.mz/23e5edbebef044029bd7ef9dd6feac72" aria-label="Aceder ao checkout do produto Galinheiro Perfeito">
         QUERO O PROJECTO GALINHEIRO/CAPOEIRA PERFEITA — 497 MT <span aria-hidden="true">→</span>
-      </div>
+      </a>
     </div>
   </div>
 
@@ -1057,14 +1057,14 @@ document.querySelectorAll('.auto').forEach(function(s){
 /* Checkout: Meta Pixel + registo no Worker Cloudflare */
 document.addEventListener('click', function(event) {
   const link = event.target && event.target.closest
-    ? event.target.closest('a[href*="pay.lojou.app"]')
+    ? event.target.closest('a[href*="pay.tutora.co.mz"]')
     : null;
   if (!link) return;
 
   if (typeof window.fbq === 'function') {
     window.fbq('track', 'InitiateCheckout');
     window.fbq('trackCustom', 'ClickCTA', {
-      destination: 'pay.lojou.app',
+      destination: 'pay.tutora.co.mz',
       page: location.pathname
     });
   }
