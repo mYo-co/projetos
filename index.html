@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fbf8ef" />
+  <meta name="description" content="NutryMyo — 100 receitas e combinações para tornar a alimentação complementar do teu bebé mais simples, variada e organizada. Recebe digitalmente por WhatsApp e e-mail." />
+  <meta property="og:title" content="NutryMyo | 100 receitas para bebés" />
+  <meta property="og:description" content="Mais ideias à mesa. Menos dúvidas na hora de preparar as refeições do teu bebé." />
+  <meta property="og:type" content="website" />
+  <title>NutryMyo — 100 Receitas para Bebés Fortes e Saudáveis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@500;600;700;800;900;1000&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #fbf8ef;
+      --cream-deep: #f4efdf;
+      --paper: #fffdf8;
+      --green: #315c49;
+      --green-deep: #234536;
+      --sage: #dfe9d8;
+      --sage-strong: #b8cda9;
+      --yellow: #f2cf70;
+      --yellow-soft: #fff0c5;
+      --peach: #f4c0a8;
+      --peach-soft: #ffebe1;
+      --ink: #29362f;
+      --muted: #65736a;
+      --line: #e8e5d9;
+      --shadow: 0 18px 55px rgba(49, 75, 57, .10);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --font-head: 'Nunito', 'Trebuchet MS', sans-serif;
+      --font-body: 'DM Sans', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img, svg { max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .announcement {
+      background: var(--green-deep);
+      color: #fffdf5;
+      text-align: center;
+      padding: 9px 15px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .035em;
+    }
+    .announcement span { color: var(--yellow); }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(251, 248, 239, .93);
+      border-bottom: 1px solid rgba(49, 92, 73, .09);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border-radius: 15px; background: var(--sage); color: var(--green);
+      flex: 0 0 auto;
+    }
+    .brand-name { font-family: var(--font-head); font-size: 25px; font-weight: 1000; letter-spacing: -.055em; color: var(--green-deep); line-height: 1; }
+    .brand-name span { color: #c18c34; }
+    .nav-links { display: flex; align-items: center; gap: 26px; color: #526158; font-weight: 700; font-size: 13px; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta, .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border: 0; border-radius: 999px; background: var(--green); color: white;
+      font-weight: 800; text-align: center; cursor: pointer;
+      box-shadow: 0 9px 22px rgba(49, 92, 73, .18);
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .nav-cta { padding: 12px 19px; font-size: 13px; white-space: nowrap; }
+    .btn { min-height: 56px; padding: 15px 25px; font-size: 16px; }
+    .nav-cta:hover, .btn:hover { transform: translateY(-2px); background: var(--green-deep); box-shadow: 0 13px 27px rgba(49, 92, 73, .22); }
+    .btn:focus-visible, .nav-cta:focus-visible, a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+    .btn .arrow { font-size: 20px; line-height: 0; }
+
+    /* CTAs com pulsação subtil para destacar a ação sem distrair da leitura */
+    @keyframes nutrymyo-cta-pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 9px 22px rgba(49, 92, 73, .18); }
+      50% { transform: scale(1.025); box-shadow: 0 13px 30px rgba(49, 92, 73, .30); }
+    }
+    .btn, .nav-cta {
+      animation: nutrymyo-cta-pulse 2.6s ease-in-out infinite;
+      will-change: transform, box-shadow;
+    }
+    .btn:hover, .nav-cta:hover, .btn:focus-visible, .nav-cta:focus-visible {
+      animation-play-state: paused;
+    }
+    .mobile-sticky .btn { animation-duration: 2.3s; }
+
+
+
+    .danone-showcase { width:100%; min-width:0; padding:22px 0 28px; overflow:hidden; position:relative; }
+    .danone-heading { text-align:center; margin:0 auto 18px; padding:0 12px; }
+    .danone-heading .new-pill { display:inline-flex; align-items:center; gap:7px; padding:7px 12px; border-radius:999px; background:#fff0c5; color:#76591d; font-size:10px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; }
+    .danone-heading h2 { margin:10px 0 0; font-size:clamp(26px,4vw,38px); color:var(--green-deep); }
+    .danone-window { width:100%; overflow:hidden; position:relative; }
+    .danone-track { display:flex; width:max-content; gap:14px; animation:danone-marquee 46s linear infinite; will-change:transform; pointer-events:none; }
+    .danone-card { flex:0 0 clamp(210px,29vw,310px); aspect-ratio:1/1; overflow:hidden; border-radius:24px; background:#e8efdf; border:5px solid #fffdf8; box-shadow:0 12px 30px rgba(35,69,54,.13); }
+    .danone-card img { display:block; width:100%; height:100%; object-fit:cover; }
+    @keyframes danone-marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+    @media(max-width:600px) { .danone-showcase{padding:16px 0 24px;} .danone-heading{margin-bottom:13px;} .danone-card{flex-basis:72vw;border-radius:20px;} .danone-track{gap:10px;animation-duration:34s;} }
+    @media(prefers-reduced-motion:reduce){.danone-track{animation:none;}}
+
+
+    /* NutryMyo: carrossel contínuo de pré-visualização das receitas */
+    .recipe-showcase { min-width:0; width:100%; overflow:hidden; padding:8px 0 12px; }
+    .recipe-showcase-heading { margin:0 0 18px; }
+    .recipe-showcase-kicker { display:inline-block; color:#a7782b; font-size:11px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; margin-bottom:8px; }
+    .recipe-showcase-heading h3 { margin:0; color:var(--green-deep); font-family:var(--font-head); font-size:clamp(25px,3vw,34px); line-height:1.08; letter-spacing:-.04em; font-weight:1000; }
+    .recipe-showcase-window { width:100%; overflow:hidden; position:relative; border-radius:26px; }
+    .recipe-showcase-track { display:flex; width:max-content; gap:14px; animation:nutrymyo-recipe-loop 46s linear infinite; will-change:transform; pointer-events:none; user-select:none; -webkit-user-select:none; }
+    .recipe-showcase-card { flex:0 0 clamp(210px,29vw,310px); aspect-ratio:1/1; overflow:hidden; border-radius:23px; background:#e8efdf; border:5px solid #fffdf8; box-shadow:0 12px 30px rgba(35,69,54,.13); }
+    .recipe-showcase-card img { display:block; width:100%; height:100%; object-fit:cover; }
+    @keyframes nutrymyo-recipe-loop { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+    @media(max-width:850px) { .recipe-showcase-heading { text-align:center; } .recipe-showcase-card { flex-basis:72vw; } .recipe-showcase-track { gap:10px; animation-duration:34s; } }
+    @media(max-width:600px) { .recipe-showcase { padding:0; } .recipe-showcase-heading { margin-bottom:14px; } .recipe-showcase-heading h3 { font-size:29px; } .recipe-showcase-card { flex-basis:72vw; border-radius:20px; } .recipe-showcase-track { animation-duration:34s; } }
+
+    .hero { padding: 0 0 28px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: 42px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px;
+      background: var(--yellow-soft); color: #76591d; border-radius: 999px;
+      font-size: 11px; font-weight: 900; letter-spacing: .075em; text-transform: uppercase;
+    }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #bc9136; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--font-head); }
+    h1 { max-width: 650px; margin: 8px 0 17px; font-size: clamp(39px, 5vw, 63px); line-height: 1.035; letter-spacing: -.055em; color: var(--green-deep); font-weight: 1000; }
+    h1 .highlight { color: #bd8731; }
+    .hero-copy { max-width: 570px; margin-bottom: 23px; color: #59685e; font-size: clamp(16px, 1.5vw, 18px); line-height: 1.68; }
+    .hero-copy strong { color: var(--green-deep); }
+    .who-guidance {
+      display: flex; align-items: flex-start; gap: 11px; max-width: 570px;
+      margin: 0 0 22px; padding: 14px 16px; border: 1px solid #cbdcc7;
+      border-left: 4px solid var(--green); border-radius: 15px;
+      background: #f0f5ec; color: #315342; box-shadow: 0 7px 18px rgba(49,92,73,.06);
+    }
+    .who-guidance-icon {
+      display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px;
+      border-radius: 11px; background: #dce9d5; font-size: 18px;
+    }
+    .who-guidance-copy { font-size: 14px; line-height: 1.45; }
+    .who-guidance-copy strong { display: block; margin-bottom: 3px; color: #244b38; font-size: 14px; }
+    .who-guidance-copy a { color: #285d43; font-weight: 900; text-decoration: underline; text-underline-offset: 2px; }
+    .hero-actions { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+    .micro-trust { display: flex; align-items: center; gap: 8px; margin-top: 17px; color: #68766d; font-size: 12px; font-weight: 700; }
+    .micro-trust svg { color: var(--green); flex: 0 0 auto; }
+    .hero-visual { position: relative; min-height: 440px; display: grid; place-items: center; }
+    .visual-halo { position: absolute; width: min(420px, 88%); aspect-ratio: 1; border-radius: 50%; background: #e6eddc; }
+    .visual-halo::before, .visual-halo::after { content: ''; position: absolute; border: 1px dashed rgba(49, 92, 73, .22); border-radius: 50%; inset: 18px; }
+    .visual-halo::after { inset: 42px; border-style: solid; opacity: .55; }
+    .food-art { position: relative; z-index: 1; width: min(440px, 100%); filter: drop-shadow(0 22px 20px rgba(43, 66, 48, .10)); }
+    .floating-note {
+      position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px;
+      padding: 12px 15px; border-radius: 17px; background: rgba(255, 253, 248, .96);
+      box-shadow: var(--shadow); border: 1px solid rgba(49, 92, 73, .07);
+      font-size: 12px; font-weight: 800; color: var(--green-deep);
+    }
+    .floating-note .note-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; background: var(--yellow-soft); font-size: 18px; }
+    .note-top { top: 13%; right: 0; transform: rotate(3deg); }
+    .note-bottom { bottom: 9%; left: 0; transform: rotate(-3deg); }
+    .mini-sticker { position: absolute; z-index: 2; top: 4%; left: 6%; display: grid; place-items: center; width: 83px; height: 83px; border-radius: 50%; background: var(--peach); color: #784d3a; text-align: center; font-family: var(--font-head); font-size: 13px; line-height: 1.05; font-weight: 1000; transform: rotate(-11deg); box-shadow: 0 10px 25px rgba(156, 99, 70, .12); }
+
+    .section { padding: 76px 0; }
+    .section-soft { background: #f2f3e8; }
+    .section-white { background: var(--paper); }
+    .section-head { max-width: 690px; margin: 0 auto 34px; text-align: center; }
+    .section-kicker { color: #a7782b; font-size: 11px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; }
+    h2 { color: var(--green-deep); font-size: clamp(30px, 4vw, 43px); line-height: 1.1; letter-spacing: -.045em; font-weight: 1000; margin-bottom: 13px; }
+    .section-head p { color: var(--muted); font-size: 16px; margin-bottom: 0; }
+    .pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .pain-card { padding: 25px 23px; border: 1px solid rgba(49, 92, 73, .09); border-radius: var(--radius-lg); background: rgba(255,253,248,.8); min-height: 195px; }
+    .pain-icon { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; background: var(--yellow-soft); font-size: 23px; margin-bottom: 16px; }
+    .pain-card:nth-child(2) .pain-icon { background: var(--peach-soft); }
+    .pain-card:nth-child(3) .pain-icon { background: var(--sage); }
+    .pain-card h3 { color: var(--green-deep); font-size: 20px; margin-bottom: 7px; letter-spacing: -.025em; }
+    .pain-card p { color: var(--muted); font-size: 14px; margin-bottom: 0; }
+
+    .nature-wrap { display: grid; grid-template-columns: .86fr 1.14fr; align-items: center; gap: 48px; }
+.nature-copy h2 { text-align: left; }
+    .nature-copy p { color: #5c6b61; font-size: 16px; }
+    .nature-callout { margin-top: 20px; padding: 17px 19px; border-radius: 0 15px 15px 0; border-left: 4px solid #d3a64d; background: #fff4d6; color: #6e572c; font-weight: 700; font-size: 14px; }
+    .nature-copy .small-note { font-size: 12px; color: #78837b; margin-top: 13px; }
+
+    .product-card { display: grid; grid-template-columns: .78fr 1.22fr; align-items: center; gap: 42px; padding: 38px; border-radius: 34px; background: #fffdf8; border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .book-stage { min-height: 350px; display: grid; place-items: center; background: #edf1e5; border-radius: 25px; position: relative; overflow: hidden; }
+    .book-stage::before { content: ''; position: absolute; width: 275px; height: 275px; border-radius: 50%; background: #d9e5d0; }
+    .book { position: relative; z-index: 1; width: 220px; min-height: 285px; padding: 22px 20px; border-radius: 8px 15px 15px 8px; background: linear-gradient(145deg, #3e7358, #234936); box-shadow: 15px 16px 28px rgba(31,67,47,.22); color: #fff9e9; transform: rotate(-5deg); border-left: 8px solid #d6aa56; display: flex; flex-direction: column; justify-content: space-between; }
+    .book::after { content: ''; position: absolute; top: 0; bottom: 0; right: 8px; width: 1px; background: rgba(255,255,255,.16); }
+    .book-brand { font-family: var(--font-head); font-size: 17px; font-weight: 1000; letter-spacing: -.04em; }
+    .book-title { font-family: var(--font-head); font-size: 25px; line-height: 1.03; letter-spacing: -.04em; font-weight: 1000; }
+    .book-title span { color: var(--yellow); }
+    .book-bottom { font-size: 9px; letter-spacing: .13em; font-weight: 900; text-transform: uppercase; }
+    .book-art { position: absolute; bottom: 56px; right: 22px; font-size: 66px; transform: rotate(6deg); }
+    .book-sticker { position: absolute; z-index: 2; bottom: 31px; right: 16px; background: var(--yellow); color: #674f20; width: 76px; height: 76px; display: grid; place-items: center; text-align: center; border-radius: 50%; font-family: var(--font-head); font-size: 13px; line-height: 1.02; font-weight: 1000; transform: rotate(9deg); }
+    .product-copy .section-kicker { margin-bottom: 9px; }
+    .product-copy h2 { font-size: clamp(29px, 3.2vw, 39px); }
+    .product-intro { color: var(--muted); font-size: 15px; }
+    .benefit-list { display: grid; gap: 12px; margin: 22px 0 25px; padding: 0; list-style: none; }
+    .benefit-list li { display: flex; gap: 11px; align-items: flex-start; color: #45564b; font-size: 14px; font-weight: 600; }
+    .check { flex: 0 0 22px; height: 22px; display: grid; place-items: center; background: var(--sage); border-radius: 50%; color: var(--green); font-size: 13px; font-weight: 900; margin-top: 1px; }
+    .product-assurance { display: flex; align-items: center; gap: 9px; color: #718076; font-size: 12px; margin-top: 13px; font-weight: 700; }
+
+    .categories-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .category { display: flex; align-items: center; gap: 14px; padding: 17px 18px; background: white; border: 1px solid var(--line); border-radius: 17px; }
+    .category-emoji { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: var(--yellow-soft); font-size: 24px; flex: 0 0 auto; }
+    .category:nth-child(2n) .category-emoji { background: var(--peach-soft); }
+    .category:nth-child(3n) .category-emoji { background: var(--sage); }
+    .category strong { display: block; color: var(--green-deep); font-family: var(--font-head); font-size: 16px; line-height: 1.2; }
+    .category small { display: block; color: #758178; font-size: 11px; margin-top: 3px; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: step; }
+    .step { position: relative; padding: 26px 24px; border: 1px solid rgba(49,92,73,.09); background: #fffdf8; border-radius: 22px; }
+    .step-number { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: var(--green); color: white; font-family: var(--font-head); font-size: 18px; font-weight: 1000; margin-bottom: 18px; }
+    .step h3 { font-size: 19px; margin-bottom: 6px; color: var(--green-deep); }
+    .step p { color: var(--muted); font-size: 14px; margin: 0; }
+
+    .offer-section { padding: 75px 0 92px; }
+    .offer-box { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 25px; padding: 43px 45px; border-radius: 32px; background: var(--green-deep); color: #fffdf4; box-shadow: 0 24px 60px rgba(35,69,54,.18); }
+    .offer-box::before, .offer-box::after { content: ''; position: absolute; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; pointer-events: none; }
+    .offer-box::before { width: 280px; height: 280px; right: 12%; top: -195px; }
+    .offer-box::after { width: 390px; height: 390px; right: -70px; bottom: -320px; }
+    .offer-content, .offer-action { position: relative; z-index: 1; }
+    .offer-label { display: inline-block; color: var(--yellow); font-size: 11px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 11px; }
+    .offer-box h2 { color: white; font-size: clamp(30px, 3.5vw, 43px); max-width: 650px; margin-bottom: 10px; }
+    .offer-box p { max-width: 650px; color: rgba(255,253,244,.78); margin-bottom: 0; font-size: 15px; }
+
+    .offer-instant-delivery { display:flex; align-items:flex-start; gap:12px; margin-top:22px; padding:16px 18px; border:1px solid rgba(246,211,119,.42); border-radius:16px; background:rgba(246,211,119,.12); color:inherit; font-size:clamp(15px,1.5vw,18px); line-height:1.5; }
+    .offer-instant-delivery > span:first-child { font-size:23px; line-height:1.2; flex:0 0 auto; }
+    .offer-instant-delivery strong { display:block; color:#f6d377; margin-bottom:2px; }
+
+    .offer-bonus-wrap { margin-top: 22px; max-width: 690px; }
+    .offer-bonus-title { margin: 0 0 12px; color: var(--yellow); font-family: var(--font-head); font-size: 17px; font-weight: 1000; }
+    .offer-bonus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .offer-bonus-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 13px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: rgba(255,255,255,.075); color: #fffdf4; font-size: 13px; line-height: 1.4; font-weight: 700; }
+    .offer-bonus-icon { display: grid; place-items: center; flex: 0 0 29px; width: 29px; height: 29px; border-radius: 10px; background: rgba(242,207,112,.18); font-size: 16px; }
+    .offer-bonus-item strong { display: block; color: white; font-size: 13px; }
+    .offer-action { min-width: 235px; text-align: center; }
+    .offer-action .btn { width: 100%; background: var(--yellow); color: #493a1c; box-shadow: 0 12px 25px rgba(12,35,24,.18); }
+    .offer-action .btn:hover { background: #ffdd83; }
+    .secure-note { margin-top: 12px; color: rgba(255,253,244,.72); font-size: 11px; font-weight: 700; }
+
+    .faq-list { max-width: 800px; margin: 0 auto; display: grid; gap: 10px; }
+    details { border: 1px solid var(--line); border-radius: 16px; padding: 0 19px; background: #fffdf8; }
+    summary { position: relative; cursor: pointer; list-style: none; padding: 18px 28px 18px 0; color: var(--green-deep); font-family: var(--font-head); font-size: 16px; font-weight: 900; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; position: absolute; right: 0; top: 14px; font-family: var(--font-body); color: #b08234; font-size: 23px; font-weight: 500; }
+    details[open] summary::after { content: '−'; }
+    details p { margin: 0; padding: 0 0 18px; color: var(--muted); font-size: 14px; }
+
+    .safety-note { max-width: 900px; margin: 28px auto 0; padding: 17px 19px; background: #f8f3e6; border: 1px solid #eee4cb; border-radius: 15px; color: #6e654e; font-size: 12px; line-height: 1.6; }
+    .safety-note strong { color: #53492f; }
+    .footer { padding: 28px 0 100px; border-top: 1px solid var(--line); color: #778178; font-size: 12px; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .footer-brand { font-family: var(--font-head); color: var(--green-deep); font-size: 18px; font-weight: 1000; }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer a { text-decoration: underline; text-underline-offset: 3px; }
+    .mobile-sticky { display: none; }
+    .toast { position: fixed; z-index: 100; left: 50%; bottom: 24px; transform: translate(-50%, 20px); width: min(90vw, 460px); padding: 14px 17px; border-radius: 14px; color: white; background: #263f32; box-shadow: 0 15px 35px rgba(0,0,0,.22); font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; text-align: center; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 850px) {
+      .nav-links { display: none; }
+      .hero-grid { grid-template-columns: 1fr; gap: 9px; }
+      .hero { padding-top: 0; }
+      .hero-copy { max-width: 650px; }
+      .hero-visual { min-height: 370px; }
+      .food-art { width: min(390px, 88%); }
+      .nature-wrap { grid-template-columns: 1fr; gap: 28px; }
+      .nature-visual { min-height: 280px; }
+      .nature-copy h2 { text-align: center; }
+      .product-card { grid-template-columns: 1fr; gap: 30px; padding: 25px; }
+      .book-stage { min-height: 315px; }
+      .offer-box { grid-template-columns: 1fr; padding: 34px; }
+      .offer-action { max-width: 360px; width: 100%; text-align: left; }
+      .offer-bonus-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      body { font-size: 16px; }
+      .container { width: min(100% - 30px, 520px); }
+      .announcement { font-size: 10px; padding: 8px 10px; }
+      .nav { min-height: 64px; }
+      .brand-mark { width: 38px; height: 38px; border-radius: 13px; }
+      .brand-name { font-size: 23px; }
+      .nav-cta { padding: 10px 14px; font-size: 11px; }
+      .hero { padding: 0 0 45px; }
+      .hero-grid { gap: 0; }
+      .eyebrow { font-size: 10px; padding: 7px 11px; }
+      h1 { font-size: clamp(39px, 11vw, 52px); line-height: 1.02; margin: 8px 0 14px; }
+      .hero-copy { font-size: 16px; line-height: 1.55; margin-bottom: 19px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .btn { width: 100%; min-height: 58px; font-size: 16px; }
+      .micro-trust { align-items: flex-start; font-size: 11px; margin-top: 14px; }
+      .hero-visual { min-height: 310px; margin-top: 9px; }
+      .visual-halo { width: 275px; }
+      .food-art { width: 320px; max-width: 100%; }
+      .mini-sticker { width: 67px; height: 67px; top: 2%; left: 2%; font-size: 11px; }
+      .floating-note { padding: 9px 11px; gap: 7px; font-size: 10px; border-radius: 13px; }
+      .floating-note .note-icon { width: 29px; height: 29px; font-size: 15px; border-radius: 10px; }
+      .note-top { top: 9%; right: -2px; }
+      .note-bottom { bottom: 3%; left: -2px; }
+      .section { padding: 57px 0; }
+      .section-head { margin-bottom: 25px; }
+      h2 { font-size: 33px; }
+      .section-head p { font-size: 14px; }
+      .pain-grid { grid-template-columns: 1fr; gap: 11px; }
+      .pain-card { min-height: 0; padding: 19px; display: grid; grid-template-columns: 44px 1fr; column-gap: 13px; align-items: start; }
+      .pain-icon { width: 44px; height: 44px; grid-row: span 2; margin: 0; }
+      .pain-card h3 { font-size: 18px; margin: 0 0 3px; }
+      .pain-card p { font-size: 13px; }
+.nature-copy h2 { font-size: 32px; }
+      .nature-copy p { font-size: 15px; }
+      .nature-callout { font-size: 13px; padding: 15px; }
+      .product-card { padding: 17px; border-radius: 25px; }
+      .book-stage { min-height: 285px; border-radius: 19px; }
+      .book { width: 190px; min-height: 250px; padding: 18px; }
+      .book-title { font-size: 22px; }
+      .book-art { font-size: 56px; bottom: 47px; }
+      .book-sticker { width: 66px; height: 66px; bottom: 24px; right: 8px; font-size: 12px; }
+      .product-copy h2 { font-size: 31px; }
+      .product-intro { font-size: 14px; }
+      .benefit-list li { font-size: 13px; }
+      .categories-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .category { padding: 12px 10px; gap: 9px; align-items: flex-start; }
+      .category-emoji { width: 39px; height: 39px; border-radius: 12px; font-size: 20px; }
+      .category strong { font-size: 13px; }
+      .category small { font-size: 10px; line-height: 1.35; }
+      .steps { grid-template-columns: 1fr; gap: 10px; }
+      .step { padding: 19px; display: grid; grid-template-columns: 42px 1fr; column-gap: 13px; }
+      .step-number { grid-row: span 2; margin: 0; }
+      .step h3 { font-size: 18px; margin: 0 0 3px; }
+      .step p { font-size: 13px; }
+      .offer-section { padding: 58px 0 65px; }
+      .offer-box { padding: 28px 22px; border-radius: 25px; gap: 23px; }
+      .offer-box h2 { font-size: 33px; }
+      .offer-box p { font-size: 14px; }
+      .offer-action { max-width: none; }
+      .offer-bonus-wrap { margin-top: 19px; }
+      .offer-bonus-title { font-size: 17px; }
+      .offer-bonus-item { padding: 11px 12px; font-size: 13px; }
+      .faq-list { gap: 8px; }
+      details { padding-inline: 15px; }
+      summary { font-size: 15px; padding: 16px 25px 16px 0; }
+      details p { font-size: 13px; }
+      .safety-note { margin-top: 22px; font-size: 11px; padding: 14px; }
+      .footer { padding: 25px 0 110px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 11px; }
+      .mobile-sticky { display: block; position: fixed; z-index: 40; bottom: 0; left: 0; right: 0; padding: 10px 15px calc(10px + env(safe-area-inset-bottom)); background: rgba(251,248,239,.96); border-top: 1px solid rgba(49,92,73,.12); backdrop-filter: blur(12px); }
+      .mobile-sticky .btn { min-height: 51px; padding: 12px 18px; font-size: 15px; }
+      .toast { bottom: 88px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+      .offer-price-block { text-align:center; margin:0 auto 18px; padding:15px 18px; border-radius:18px; background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.18); }
+    .offer-price-label { display:block; color:rgba(255,255,255,.78); font-size:13px; font-weight:700; margin-bottom:3px; }
+    .offer-price-value { display:block; color:#f4d273; font-size:clamp(38px,7vw,48px); line-height:1.05; font-weight:950; letter-spacing:-.04em; }
+    .offer-price-value small { font-size:.48em; letter-spacing:0; }
+</style>
+
+
+  <style id="nutrymyo-countdown-style">
+    .nutry-countdown{
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:3px;width:100%;margin:12px auto 0;padding:10px 12px 9px;
+      border:1px solid rgba(246,211,119,.38);border-radius:14px;
+      background:rgba(255,255,255,.09);text-align:center;
+    }
+    .nutry-countdown-label{
+      color:#f6d377;font-size:10px;line-height:1.25;font-weight:900;
+      letter-spacing:.14em;
+    }
+    .nutry-countdown-time{
+      display:block;color:#fffdf4;font-family:var(--font-head);
+      font-size:clamp(30px,7vw,38px);font-weight:1000;
+      line-height:1.08;letter-spacing:.045em;font-variant-numeric:tabular-nums;
+    }
+    .nutry-countdown-note{color:rgba(255,253,244,.72);font-size:10px;line-height:1.3}
+    @media(max-width:600px){
+      .nutry-countdown{margin-top:9px;padding:8px 10px 7px;gap:2px}
+      .nutry-countdown-time{font-size:32px}
+    }
+  </style>
+
+
+
+  <style id="nutrymyo-strikethrough-and-cta-shine">
+    /* Preço anterior riscado, alinhado à esquerda do preço actual. */
+    .offer-price-values{
+      display:flex;align-items:baseline;justify-content:center;
+      gap:13px;flex-wrap:wrap;margin-top:2px;
+    }
+    .offer-price-old{
+      position:relative;display:inline-block;
+      color:rgba(255,253,244,.62);
+      font-family:var(--font-head);
+      font-size:clamp(20px,4.5vw,27px);
+      font-weight:900;line-height:1.1;
+      text-decoration:line-through;
+      text-decoration-color:#f2cf70;
+      text-decoration-thickness:3px;
+      text-decoration-skip-ink:none;
+      font-variant-numeric:tabular-nums;
+    }
+    .offer-price-old small{font-size:.52em}
+    .offer-price-value{margin:0}
+
+    /* Reflexo tipo espelho que atravessa o botão e regressa. */
+    @keyframes nutrymyo-mirror-sweep{
+      0%{transform:translateX(-260%) skewX(-18deg);opacity:0}
+      12%{opacity:.75}
+      50%{transform:translateX(300%) skewX(-18deg);opacity:.65}
+      88%{opacity:.75}
+      100%{transform:translateX(-260%) skewX(-18deg);opacity:0}
+    }
+    .btn,.nav-cta{
+      position:relative;
+      isolation:isolate;
+      overflow:hidden;
+    }
+    .btn::after,.nav-cta::after{
+      content:"";
+      position:absolute;
+      z-index:0;
+      top:-65%;
+      bottom:-65%;
+      left:0;
+      width:34%;
+      pointer-events:none;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,.58),rgba(255,255,255,.18),transparent);
+      filter:blur(.3px);
+      animation:nutrymyo-mirror-sweep 3.8s ease-in-out infinite;
+    }
+    .btn>* ,.nav-cta>*{position:relative;z-index:1}
+    @media(prefers-reduced-motion:reduce){
+      .btn::after,.nav-cta::after{animation:none;display:none}
+    }
+  </style>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1007068469148347');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1007068469148347&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+<header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="NutryMyo, início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="25" height="25" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M25.4 5.7C16.2 5.2 8.1 8.4 7.3 16.1c-.5 4.7 3 8.4 7.4 8.3 8.2-.2 11.9-9.2 10.7-18.7Z" fill="#6F9872"/>
+            <path d="M6.1 26.2c4.2-7.3 9.2-11.4 16.3-16.1" stroke="#315C49" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M13.2 18.8c-1.5-2.7-1.6-5-1.3-6.4M17.6 15.4c2.2.1 4-.5 5.2-1.3" stroke="#EAF1E2" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Nutry<span>Myo</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#conteudo">O que vais receber</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#perguntas">Dúvidas</a>
+      </nav>
+      <a class="nav-cta" href="#comprar">Quero conhecer <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <img class="hero-comparison-image" src="assets/nutrymyo-01.webp" alt="Comparação visual com a NutryMyo e o guia de 100 receitas para bebés" loading="eager" decoding="async" style="display:block;width:100%;max-width:none;height:auto;margin:0 0 8px;padding:0;border:0;border-radius:0;box-shadow:none;" />
+      <div class="container hero-grid">
+        <div class="hero-content">
+
+          <h1>100 receitas para bebés <span class="highlight">fortes e saudáveis.</span></h1>
+          <p class="hero-copy">A natureza oferece ingredientes incríveis. Nós organizámos <strong>combinações e ideias práticas</strong> para te ajudar a variar as refeições do teu bebé — sem passares horas a pesquisar o que preparar.</p>
+          <div class="who-guidance"><div class="who-guidance-copy"><strong>Com orientações da OMS</strong></div></div>
+          <div class="hero-actions">
+            <a class="btn" href="#comprar">Quero as 100 receitas <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <div class="micro-trust">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 19 6v5c0 4.8-2.8 8-7 10-4.2-2-7-5.2-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.7 12 2.1 2.1 4.6-4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Recebes o teu guia digital por WhatsApp e e-mail.
+          </div>
+        </div>
+        <section class="danone-showcase" aria-label="Novidade NutryMyo: receitas cremosas para bebés">
+          <div class="danone-heading">
+            <span class="new-pill">✦ Novidade</span>
+            <h2>30 Danones para Imunidade</h2>
+          </div>
+          <div class="danone-window">
+            <div class="danone-track" aria-hidden="true"><div class="danone-card"><img src="assets/nutrymyo-02.webp" alt="Receita cremosa NutryMyo" loading="lazy" decoding="async"></div><div class="danone-card"><img src="assets/nutrymyo-03.webp" alt="Receita cremosa NutryMyo" loading="lazy" decoding="async"></div><div class="danone-card"><img src="assets/nutrymyo-04.webp" alt="Receita cremosa NutryMyo" loading="lazy" decoding="async"></div><div class="danone-card"><img src="assets/nutrymyo-05.webp" alt="Receita cremosa NutryMyo" loading="lazy" decoding="async"></div><div class="danone-card"><img src="assets/nutrymyo-06.webp" alt="Receita cremosa NutryMyo" loading="lazy" decoding="async"></div><div class="danone-card"><img src="assets/nutrymyo-07.webp" alt="Receita cremosa NutryMyo" loading="lazy" decoding="async"></div><div class="danone-card"><img src="assets/nutrymyo-08.webp" alt="Receita cremosa NutryMyo" loading="lazy" decoding="async"></div><div class="danone-card"><img src="assets/nutrymyo-09.webp" alt="Receita cremosa NutryMyo" loading="lazy" decoding="async"></div><div class="danone-card"><img src="assets/nutrymyo-10.webp" alt="Receita cremosa NutryMyo" loading="lazy" decoding="async"></div><div class="danone-card"><img src="assets/nutrymyo-02.webp" alt="Receita cremosa NutryMyo" loading="lazy" decoding="async"></div><div class="danone-card"><img src="assets/nutrymyo-03.webp" alt="Receita cremosa NutryMyo" loading="lazy" decoding="async"></div><div class="danone-card"><img src="assets/nutrymyo-04.webp" alt="Receita cremosa NutryMyo" loading="lazy" decoding="async"></div><div class="danone-card"><img src="assets/nutrymyo-05.webp" alt="Receita cremosa NutryMyo" loading="lazy" decoding="async"></div><div class="danone-card"><img src="assets/nutrymyo-06.webp" alt="Receita cremosa NutryMyo" loading="lazy" decoding="async"></div><div class="danone-card"><img src="assets/nutrymyo-07.webp" alt="Receita cremosa NutryMyo" loading="lazy" decoding="async"></div><div class="danone-card"><img src="assets/nutrymyo-08.webp" alt="Receita cremosa NutryMyo" loading="lazy" decoding="async"></div><div class="danone-card"><img src="assets/nutrymyo-09.webp" alt="Receita cremosa NutryMyo" loading="lazy" decoding="async"></div><div class="danone-card"><img src="assets/nutrymyo-10.webp" alt="Receita cremosa NutryMyo" loading="lazy" decoding="async"></div></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="desafio">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Nós sabemos como é</div>
+          <h2>Todos os dias, a mesma pergunta?</h2>
+          <p>“O que vou preparar hoje para o meu bebé?” Não precisas de começar do zero sempre que chega a hora da refeição.</p>
+        </div>
+        <div class="pain-grid">
+          <article class="pain-card">
+            <div class="pain-icon">🤔</div>
+            <h3>Faltam ideias</h3>
+            <p>Queres variar, mas nem sempre sabes que ingredientes combinar.</p>
+          </article>
+          <article class="pain-card">
+            <div class="pain-icon">🥄</div>
+            <h3>As refeições repetem-se</h3>
+            <p>Acabas por preparar quase sempre as mesmas papas e refeições.</p>
+          </article>
+          <article class="pain-card">
+            <div class="pain-icon">📱</div>
+            <h3>Pesquisar leva tempo</h3>
+            <p>Encontras ideias espalhadas e perdes tempo a procurar uma opção prática.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container nature-wrap">
+        <div class="recipe-showcase" aria-label="Pré-visualização de receitas NutryMyo">
+          <div class="recipe-showcase-heading">
+            <span class="recipe-showcase-kicker">Uma espreitadela ao guia</span>
+            <h3>Um pouco do que vem incluído</h3>
+          </div>
+          <div class="recipe-showcase-window"><div class="recipe-showcase-track" aria-hidden="true"><div class="recipe-showcase-card"><img src="assets/nutrymyo-11.webp" alt="Sugestão de receita NutryMyo" loading="eager" decoding="async"></div>
+<div class="recipe-showcase-card"><img src="assets/nutrymyo-12.webp" alt="Sugestão de receita NutryMyo" loading="eager" decoding="async"></div>
+<div class="recipe-showcase-card"><img src="assets/nutrymyo-13.webp" alt="Sugestão de receita NutryMyo" loading="eager" decoding="async"></div>
+<div class="recipe-showcase-card"><img src="assets/nutrymyo-14.webp" alt="Sugestão de receita NutryMyo" loading="eager" decoding="async"></div>
+<div class="recipe-showcase-card"><img src="assets/nutrymyo-15.webp" alt="Sugestão de receita NutryMyo" loading="eager" decoding="async"></div>
+<div class="recipe-showcase-card"><img src="assets/nutrymyo-16.webp" alt="Sugestão de receita NutryMyo" loading="eager" decoding="async"></div>
+<div class="recipe-showcase-card"><img src="assets/nutrymyo-17.webp" alt="Sugestão de receita NutryMyo" loading="eager" decoding="async"></div>
+<div class="recipe-showcase-card"><img src="assets/nutrymyo-18.webp" alt="Sugestão de receita NutryMyo" loading="eager" decoding="async"></div>
+<div class="recipe-showcase-card"><img src="assets/nutrymyo-19.webp" alt="Sugestão de receita NutryMyo" loading="eager" decoding="async"></div><div class="recipe-showcase-card"><img src="assets/nutrymyo-11.webp" alt="Sugestão de receita NutryMyo" loading="eager" decoding="async"></div>
+<div class="recipe-showcase-card"><img src="assets/nutrymyo-12.webp" alt="Sugestão de receita NutryMyo" loading="eager" decoding="async"></div>
+<div class="recipe-showcase-card"><img src="assets/nutrymyo-13.webp" alt="Sugestão de receita NutryMyo" loading="eager" decoding="async"></div>
+<div class="recipe-showcase-card"><img src="assets/nutrymyo-14.webp" alt="Sugestão de receita NutryMyo" loading="eager" decoding="async"></div>
+<div class="recipe-showcase-card"><img src="assets/nutrymyo-15.webp" alt="Sugestão de receita NutryMyo" loading="eager" decoding="async"></div>
+<div class="recipe-showcase-card"><img src="assets/nutrymyo-16.webp" alt="Sugestão de receita NutryMyo" loading="eager" decoding="async"></div>
+<div class="recipe-showcase-card"><img src="assets/nutrymyo-17.webp" alt="Sugestão de receita NutryMyo" loading="eager" decoding="async"></div>
+<div class="recipe-showcase-card"><img src="assets/nutrymyo-18.webp" alt="Sugestão de receita NutryMyo" loading="eager" decoding="async"></div>
+<div class="recipe-showcase-card"><img src="assets/nutrymyo-19.webp" alt="Sugestão de receita NutryMyo" loading="eager" decoding="async"></div></div></div>
+        </div>
+        <div class="nature-copy">
+          <div class="section-kicker">O valor dos ingredientes simples</div>
+          <h2>A natureza já nos oferece tanta coisa boa.</h2>
+          <p>Frutas, legumes, cereais e outros alimentos podem fazer parte de refeições variadas. Muitas vezes, o que falta não são ingredientes especiais — são <strong>ideias para os combinar de forma prática e adequada à fase do bebé.</strong></p>
+          <div class="nature-callout">O segredo da NutryMyo é facilitar: reunimos ideias de combinações num só lugar, para teres mais inspiração e menos improviso.</div>
+          <p class="small-note">Não se trata de culpar alimentos prontos ou de prometer resultados milagrosos. Trata-se de acrescentar opções caseiras e variadas às escolhas da família.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="conteudo">
+      <div class="container">
+        <div class="product-card">
+          <div class="book-stage" aria-label="Pré-visualização ilustrativa do guia NutryMyo">
+            <div class="book">
+              <div class="book-brand">NutryMyo <span style="color:#f2cf70">✦</span></div>
+              <div class="book-title">100 RECEITAS<br>PARA BEBÉS<br><span>FORTES E<br>SAUDÁVEIS</span></div>
+              <div class="book-art" aria-hidden="true">🥣🥑</div>
+              <div class="book-bottom">Ideias simples • Ingredientes naturais</div>
+            </div>
+            <div class="book-sticker">100<br>RECEITAS</div>
+          </div>
+          <div class="product-copy">
+            <div class="section-kicker">O teu guia NutryMyo</div>
+            <h2>Já organizámos as ideias. Agora é mais fácil escolher.</h2>
+            <p class="product-intro">Em vez de procurares receitas em vários lugares, tens uma coleção organizada para consultar sempre que precisares de inspiração.</p>
+            <ul class="benefit-list">
+              <li><span class="check">✓</span><span><strong>100 receitas</strong> para acrescentar variedade às refeições do bebé.</span></li>
+              <li><span class="check">✓</span><span><strong>Combinações de ingredientes</strong> explicadas de forma simples.</span></li>
+              <li><span class="check">✓</span><span><strong>Orientações de preparação</strong> e sugestões de consistência adequadas à fase indicada.</span></li>
+              <li><span class="check">✓</span><span><strong>Tudo reunido num só guia digital</strong>, pronto para consultares no telemóvel.</span></li>
+            </ul>
+            <a class="btn" href="#comprar">Quero facilitar as refeições <span class="arrow" aria-hidden="true">→</span></a>
+            <div class="product-assurance"><span aria-hidden="true">📩</span> Entrega digital por WhatsApp e e-mail.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Variedade num só lugar</div>
+          <h2>Mais inspiração para diferentes refeições.</h2>
+          <p>O guia reúne ideias em várias categorias para não ficares presa sempre às mesmas opções.</p>
+        </div>
+        <div class="categories-grid">
+          <div class="category"><span class="category-emoji">🥣</span><span><strong>Papas e pequenos-almoços</strong><small>Ideias para começar o dia</small></span></div>
+          <div class="category"><span class="category-emoji">🥕</span><span><strong>Legumes e tubérculos</strong><small>Combinações coloridas</small></span></div>
+          <div class="category"><span class="category-emoji">🍌</span><span><strong>Frutas</strong><small>Opções doces sem açúcar adicionado</small></span></div>
+          <div class="category"><span class="category-emoji">🍲</span><span><strong>Refeições completas</strong><small>Mais ideias para variar</small></span></div>
+          <div class="category"><span class="category-emoji">🥑</span><span><strong>Lanches e outras ideias</strong><small>Para diferentes momentos</small></span></div>
+          <div class="category"><span class="category-emoji">🫘</span><span><strong>Combinações nutritivas</strong><small>Ingredientes do dia a dia</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="como-funciona">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Simples do início ao fim</div>
+          <h2>Recebes tudo sem complicação.</h2>
+          <p>O guia é digital. Não precisas de esperar por uma encomenda física.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-number">1</div><h3>Fazes a tua compra</h3><p>Clicas no botão e concluis o pagamento na página segura de checkout.</p></article>
+          <article class="step"><div class="step-number">2</div><h3>Recebes o guia</h3><p>Enviamos o material digital para o teu WhatsApp e para o teu e-mail.</p></article>
+          <article class="step"><div class="step-number">3</div><h3>Consultas quando precisares</h3><p>Abres o guia no telemóvel e escolhes uma ideia para planear a refeição.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="offer-section" id="comprar">
+      <div class="container">
+        <div class="offer-box">
+          <div class="offer-content">
+            <div class="offer-label">NutryMyo</div>
+            <h2>100 receitas para bebés fortes e saudáveis</h2>
+            <div class="offer-bonus-wrap" aria-label="Quatro bónus incluídos na oferta">
+              <h3 class="offer-bonus-title">🎁 E ainda recebe 4 bónus exclusivos:</h3>
+              <div class="offer-bonus-grid">
+                <div class="offer-bonus-item"><span class="offer-bonus-icon" aria-hidden="true">📅</span><span><strong>1. Menu semanal de inspiração</strong>Ideias para organizar as refeições da semana.</span></div>
+                <div class="offer-bonus-item"><span class="offer-bonus-icon" aria-hidden="true">🥕</span><span><strong>2. Guia de substituição de ingredientes</strong>Alternativas práticas quando faltar algum ingrediente.</span></div>
+                <div class="offer-bonus-item"><span class="offer-bonus-icon" aria-hidden="true">❄️</span><span><strong>3. Preparação e conservação segura</strong>Dicas para preparar, guardar e aquecer os alimentos com cuidado.</span></div>
+                <div class="offer-bonus-item"><span class="offer-bonus-icon" aria-hidden="true">💚</span><span><strong>4. Guia de alimentação responsiva</strong>Orientações para respeitar os sinais de fome e saciedade do bebé.</span></div>
+              </div>
+            </div>
+            <div class="offer-instant-delivery"><span aria-hidden="true">⚡</span><span><strong>Acesso imediato!</strong> Assim que o pagamento for confirmado, recebes o teu guia pelo WhatsApp e pelo e-mail.</span></div>
+          </div>
+          <div class="offer-action">
+            <div class="offer-price-block" aria-label="Preço promocional: 198 meticais, antes 397 meticais">
+              <span class="offer-price-label">Acesso completo ao guia</span>
+              <div class="offer-price-values">
+                <span class="offer-price-old" aria-label="Preço anterior: 397 meticais">397 <small>MT</small></span>
+                <strong class="offer-price-value">198 <small>MT</small></strong>
+              </div>
+            </div>
+            <a class="btn" href="https://pay.tutora.co.mz/0533edd5dc6345f495c89b74b231a8aa" data-buy>Quero receber o meu guia <span class="arrow" aria-hidden="true">→</span></a>
+            <div class="nutry-countdown" role="timer" aria-live="off" aria-label="Temporizador de oferta">
+              <span class="nutry-countdown-label">APROVEITA ESTA OFERTA</span>
+              <span class="nutry-countdown-time" id="nutry-countdown-time">00:15:00</span>
+              <span class="nutry-countdown-note">Tempo restante desta oferta especial</span>
+            </div>
+            <div class="secure-note">Acesso imediato após o pagamento • WhatsApp + e-mail</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="perguntas">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Perguntas frequentes</div>
+          <h2>Antes de escolheres o teu guia.</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Para que idade são as receitas?</summary>
+            <p>O guia destina-se à fase de alimentação complementar, geralmente iniciada por volta dos 6 meses. A prontidão, a textura e os alimentos adequados devem ser avaliados de acordo com o desenvolvimento e as necessidades de cada bebé, com orientação do profissional de saúde que o acompanha.</p>
+          </details>
+          <details>
+            <summary>Como vou receber as 100 receitas?</summary>
+            <p>O material é digital e será enviado para o WhatsApp e para o e-mail indicados no processo de compra.</p>
+          </details>
+          <details>
+            <summary>Posso consultar o guia no telemóvel?</summary>
+            <p>Sim. O guia é digital e pode ser consultado no telemóvel, tablet ou computador.</p>
+          </details>
+          <details>
+            <summary>As receitas substituem o leite materno ou a fórmula?</summary>
+            <p>Não. A alimentação complementar é introduzida juntamente com o leite materno e/ou a fórmula, conforme a situação do bebé. O guia não substitui aconselhamento médico ou nutricional individualizado.</p>
+          </details>
+        </div>
+        <div class="safety-note">
+          <strong>Importante:</strong> a alimentação complementar costuma começar por volta dos 6 meses, mantendo o aleitamento materno e/ou a fórmula. Adapta a textura e os alimentos à idade e ao desenvolvimento do bebé, introduz novos alimentos com atenção a possíveis alergias e segue as orientações do profissional de saúde. Não ofereças mel a bebés com menos de 12 meses e evita alimentos com risco de engasgamento. Este guia é educativo e não substitui avaliação pediátrica ou nutricional.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><div class="footer-brand">NutryMyo 🌿</div><div>Mais ideias para cuidar com carinho.</div></div>
+      <div class="footer-links">
+        <a href="https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html" target="_blank" rel="noopener">Segurança alimentar infantil</a>
+      </div>
+      <div>© <span id="year"></span> NutryMyo. Todos os direitos reservados.</div>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky">
+    <a class="btn" href="#comprar">Quero as 100 receitas <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+
+  <div class="toast" id="setupToast" role="status" aria-live="polite">O link de pagamento ainda não foi configurado. Adiciona-o no bloco CONFIG no final do ficheiro.</div>
+
+  <script>
+    /* ============================================================
+       CONFIGURAÇÃO ANTES DE PUBLICAR
+       1. Cola o URL real do checkout em checkoutUrl.
+       2. Se quiseres, altera os detalhes de entrega no texto da página.
+       Não inventámos preço nem link de pagamento porque ainda não foram fornecidos.
+       ============================================================ */
+    const CONFIG = {
+      checkoutUrl: "https://pay.tutora.co.mz/0533edd5dc6345f495c89b74b231a8aa"
+    };
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const toast = document.getElementById('setupToast');
+    let toastTimer;
+    document.querySelectorAll('[data-buy]').forEach((button) => {
+      button.addEventListener('click', (event) => {
+        const destination = (CONFIG.checkoutUrl || '').trim();
+        if (/^https?:\/\//i.test(destination)) {
+          // Evento de início do checkout no clique do botão de compra.
+          if (typeof window.fbq === 'function') {
+            window.fbq('track', 'InitiateCheckout');
+          }
+          button.setAttribute('href', destination);
+          button.setAttribute('target', '_self');
+        } else {
+          event.preventDefault();
+          toast.classList.add('show');
+          window.clearTimeout(toastTimer);
+          toastTimer = window.setTimeout(() => toast.classList.remove('show'), 4200);
+        }
+      });
+    });
+  </script>
+
+
+  <script id="nutrymyo-countdown-script">
+    (function(){
+      var display=document.getElementById('nutry-countdown-time');
+      if(!display) return;
+      var remaining=15*60;
+      function render(){
+        var hours=Math.floor(remaining/3600);
+        var minutes=Math.floor((remaining%3600)/60);
+        var seconds=remaining%60;
+        display.textContent=
+          String(hours).padStart(2,'0')+':' +
+          String(minutes).padStart(2,'0')+':' +
+          String(seconds).padStart(2,'0');
+        if(remaining<=0){window.clearInterval(timer);return;}
+        remaining--;
+      }
+      render();
+      var timer=window.setInterval(render,1000);
+    })();
+  </script>
+
+</body>
+</html>
